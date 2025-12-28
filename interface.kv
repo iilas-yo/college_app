@@ -1,0 +1,198 @@
+<CustomListItem>:
+    radius: 10
+    style: root.style
+    MDListItemLeadingIcon:
+        icon: root.icon
+    MDListItemSupportingText:
+        text: root.text
+    MDListItemTrailingIcon:
+        icon: "chevron-down"
+
+<MyCard>
+    name: "card"
+    orientation: "vertical"
+    adaptive_height: True
+    padding: "12dp"
+    spacing: "12dp"
+    style: "elevated"
+
+    MDLabel:
+        text: root.lesson
+        adaptive_height: True
+        theme_text_color: "Custom"
+    MDLabel:
+        text: root.time
+        adaptive_height: True
+        theme_text_color: "Secondary"
+        role: "medium"
+    MDLabel:
+        text: root.teacher
+        adaptive_height: True
+        theme_text_color: "Secondary"
+        role: "medium"
+    MDLabel:
+        text: root.room
+        adaptive_height: True
+        theme_text_color: "Secondary"
+        role: "medium"
+
+<BuildMenu>:
+    name: "build_screen"
+    MDBoxLayout:
+        orientation: "vertical"
+
+        MDTopAppBar:
+            adaptive_height: True
+
+            MDTopAppBarLeadingButtonContainer:
+                MDActionTopAppBarButton:
+                    icon: "arrow-left"
+                    on_press: app.back_to_main()
+
+            MDTopAppBarTitle:
+                text: "Корпуса"
+
+            MDTopAppBarTrailingButtonContainer:
+                MDActionTopAppBarButton:
+                    id: icon_theme
+                    icon: "white-balance-sunny"
+                    on_press: app.change_theme_style()
+
+        RecycleView:
+            id: rv_build
+            key_viewclass: 'viewclass'
+            RecycleBoxLayout:
+                adaptive_height: True
+                size_hint_y: None
+                spacing: dp(10)
+                padding: dp(10)
+                default_size: None, dp(48)
+                default_size_hint: 1, None
+                size_hint_y: None
+                height: self.minimum_height
+                orientation: 'vertical'
+
+<GroupMenu>:
+    name: "group_screen"
+    MDBoxLayout:
+        orientation: "vertical"
+
+        MDTopAppBar:
+            adaptive_height: True
+
+            MDTopAppBarLeadingButtonContainer:
+                MDActionTopAppBarButton:
+                    icon: "arrow-left"
+                    on_press: app.back_to_main()
+
+            MDTopAppBarTitle:
+                text: "Группы"
+
+            MDTopAppBarTrailingButtonContainer:
+                MDActionTopAppBarButton:
+                    id: icon_theme
+                    icon: "white-balance-sunny"
+                    on_press: app.change_theme_style()
+
+        RecycleView:
+            id: rv_groups
+            key_viewclass: 'viewclass'
+            RecycleBoxLayout:
+                adaptive_height: True
+                size_hint_y: None
+                spacing: dp(10)
+                padding: dp(10)
+                default_size: None, dp(48)
+                default_size_hint: 1, None
+                size_hint_y: None
+                height: self.minimum_height
+                orientation: 'vertical'
+
+<DaysMenu>:
+    name: "days_screen"
+    MDBoxLayout:
+        orientation: "vertical"
+
+        MDTopAppBar:
+            adaptive_height: True
+
+            MDTopAppBarLeadingButtonContainer:
+                MDActionTopAppBarButton:
+                    icon: "arrow-left"
+                    on_press: app.back_to_main()
+
+            MDTopAppBarTitle:
+                text: "День недели"
+
+            MDTopAppBarTrailingButtonContainer:
+                MDActionTopAppBarButton:
+                    id: icon_theme
+                    icon: "white-balance-sunny"
+                    on_press: app.change_theme_style()
+
+        RecycleView:
+            id: rv_days
+            key_viewclass: 'viewclass'
+            RecycleBoxLayout:
+                adaptive_height: True
+                size_hint_y: None
+                spacing: dp(10)
+                padding: dp(10)
+                default_size: None, dp(48)
+                default_size_hint: 1, None
+                size_hint_y: None
+                height: self.minimum_height
+                orientation: 'vertical'
+
+<MainMenuScreen>:
+    name: "main_screen"
+    MDBoxLayout:
+        orientation: "vertical"
+
+        MDTopAppBar:
+            adaptive_height: True
+
+            MDTopAppBarTitle:
+                text: "Расписание"
+
+            MDTopAppBarTrailingButtonContainer:
+                MDActionTopAppBarButton:
+                    id: icon_theme
+                    icon: "white-balance-sunny"
+                    on_press: app.change_theme_style()
+
+        ScrollView:
+            MDBoxLayout:
+                orientation: "vertical"
+                adaptive_height: True
+                spacing: dp(10)
+                padding: dp(10)
+                id: box_idk
+                CustomListItem:
+                    id: building
+                    icon: "office-building"
+                    text: app.current_buildings
+                    on_press: app.load_screen("build_screen")
+                CustomListItem:
+                    id: groups
+                    icon: "account-group"
+                    text: app.current_groups
+                    on_press: app.load_screen("group_screen")
+                CustomListItem:
+                    id: days
+                    icon: "calendar-today"
+                    text: app.current_weekday
+                    on_press: app.load_screen("days_screen")
+                MDCardNoRipple:
+                    spacing: dp(10)
+                    padding: dp(10)
+                    orientation: "vertical"
+                    adaptive_height: True
+                    id: replacements_card
+                    opacity: 0
+                MDCardNoRipple:
+                    spacing: dp(10)
+                    padding: dp(10)
+                    orientation: "vertical"
+                    adaptive_height: True
+                    id: day_card
